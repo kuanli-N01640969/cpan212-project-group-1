@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
+import { registerUser } from "../services/authApi";
 import Link from "next/link";
 
 export default function Register() {
@@ -18,34 +19,17 @@ export default function Register() {
 
         try {
 
-            const response = await fetch(
-                "http://localhost:4000/api/auth/register",
-                {
-                    method: "POST",
-                    credentials: "include",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        password
-                    })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                setError(data.message || data.error || "Registration failed");
-                return;
-            }
+            await registerUser({
+                name,
+                email,
+                password
+            });
 
             router.push("/");
 
         } catch (error) {
 
-            setError("Unable to connect to the server.");
+            setError(error.message);
 
         }
     }
