@@ -43,3 +43,10 @@ No assigned tasks for M1 (joined the group late)
 - **Pages:** Built the front end code for the pages with the functions that call the API and forms to submit the daily logs.
 - **CSS:** Added a globals.css to style the app. Could still use improvement.
 - **Readme:** Wrote front end readme instructions
+
+## M5 Authentication & Security
+### Maliki Cornwall-Douglas (MalikiC-D)
+- **Helmet:** Added `helmet()` middleware to the Express app so API responses are sent with security headers.
+- **Auth validation:** Wrote `validateRegister` and `validateLogin` middleware for the auth routes (valid email, password of at least 8 characters and at most 72 bytes).
+- **Protected routes:** Added `requireAuth` middleware to all log and meal create, update and delete routes, so signed-out requests get a 401.
+- **Testing and docs:** Added the 401, validation and cookie jar curl examples to `api/README.md`.

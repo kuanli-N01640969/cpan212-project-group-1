@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from "cors";
+import helmet from "helmet";
 import logRoutes from '../api/routes/logRoutes.js';
 import mealRoutes from '../api/routes/mealRoutes.js';
 import mealItemRoutes from '../api/routes/mealItemRoutes.js';
@@ -11,6 +12,9 @@ import { mongooseErrorHandler } from "../api/middleware/mongooseErrorHandler.js"
 
 
 export const app = express();
+
+// Security headers on every response (goes first so errors and 404s get them too)
+app.use(helmet());
 
 app.use(cors({
   origin: "http://localhost:3000"
