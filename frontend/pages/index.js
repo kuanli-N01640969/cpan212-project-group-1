@@ -1,18 +1,35 @@
 
 import { useState } from "react";
 import { useRouter } from "next/router";
+import { useAuth } from "../context/AuthContext";
+import Link from "next/link";
 
 //sign in home page
 
 export default function SignIn() {
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const { login } = useAuth();
   const router = useRouter();
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  async function handleSubmit(event) {
 
-    router.push("/dailylogs");
+    event.preventDefault();
+    setError("");
+
+    try {
+
+      await login(email, password);  // check user authentication before redirect to dailylogs
+      router.push("/dailylogs");
+
+    } catch (error) {
+
+      setError(error.message);
+
+    }
   }
 
   return (
@@ -39,6 +56,10 @@ export default function SignIn() {
 
           <button type="submit">Sign In</button>
         </form>
+        <p>
+            Don't have an account?{" "}
+            <Link href="/register">Register</Link>
+        </p>
       </div>
     </div>
   );
