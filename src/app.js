@@ -8,9 +8,12 @@ import { notFound } from "../api/middleware/notFound.js";
 import { errorHandler } from "../api/middleware/errorHandler.js";
 import { connectDatabase } from '../api/config/database.js';
 import { mongooseErrorHandler } from "../api/middleware/mongooseErrorHandler.js";
-
+import { sessionMiddleware } from '../api/config/session.js';
 
 export const app = express();
+
+// Trust 1 proxy hop (Next.js rewrites / Render) so secure session cookies and req.ip work properly.
+app.set('trust proxy', 1);
 
 app.use(cors({
   origin: "http://localhost:3000"
