@@ -1,4 +1,5 @@
 import { createApiError } from "./apiError";
+
 const API_URL = "http://localhost:4000/api/logs";
 
 // GET all logs
@@ -14,7 +15,9 @@ export async function getAllLogs(params = {}) {
   const queryString = searchParams.toString();
   const url = queryString ? `${API_URL}?${queryString}` : API_URL;
 
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    credentials: "include" //sends auth cookies across different ports
+  });
 
   if (!response.ok) {
     throw await createApiError(response, "Failed to fetch logs");
@@ -25,7 +28,9 @@ export async function getAllLogs(params = {}) {
 
 // GET one log
 export async function getLogById(id) {
-  const response = await fetch(`${API_URL}/${id}`);
+  const response = await fetch(`${API_URL}/${id}`, {
+    credentials: "include"
+  });
 
   if (!response.ok) {
     throw await createApiError(response, "Failed to fetch log");
@@ -39,6 +44,7 @@ export async function getLogById(id) {
 export async function createLog(date, targetCalories) {
   const response = await fetch(API_URL, {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json"
     },
@@ -60,6 +66,7 @@ export async function createLog(date, targetCalories) {
 export async function updateLog(id, updates) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json"
     },
@@ -77,7 +84,8 @@ export async function updateLog(id, updates) {
 // DELETE log
 export async function deleteLog(id) {
   const response = await fetch(`${API_URL}/${id}`, {
-    method: "DELETE"
+    method: "DELETE",
+    credentials: "include"
   });
 
   if (!response.ok) {
