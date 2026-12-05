@@ -6,7 +6,10 @@ const MEAL_ITEM_URL = "http://localhost:4000/api/meals";
 // Get all meals for a daily log
 export async function getMealsForLog(logId) {
   const response = await fetch(
-    `${API_URL}/${logId}/meals`
+    `${API_URL}/${logId}/meals`,
+    {
+      credentials: "include"
+    }
   );
 
   if (!response.ok) {
@@ -23,6 +26,7 @@ export async function addMealToLog(logId, mealData) {
     `${API_URL}/${logId}/meals`,
     {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json"
       },
@@ -38,12 +42,13 @@ export async function addMealToLog(logId, mealData) {
   return result.data;
 }
 
-//Delete meal from daily log
+// Delete meal from daily log
 export async function deleteMeal(mealId) {
   const response = await fetch(
     `${MEAL_ITEM_URL}/${mealId}`,
     {
-      method: "DELETE"
+      method: "DELETE",
+      credentials: "include"
     }
   );
 
@@ -53,12 +58,14 @@ export async function deleteMeal(mealId) {
 
   return true;
 }
-//Update meal item
+
+// Update meal item
 export async function updateMeal(mealId, mealData) {
   const response = await fetch(
     `${MEAL_ITEM_URL}/${mealId}`,
     {
       method: "PUT",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json"
       },
