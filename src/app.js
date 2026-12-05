@@ -16,7 +16,8 @@ export const app = express();
 app.set('trust proxy', 1);
 
 app.use(cors({
-  origin: "http://localhost:3000"
+  origin: "http://localhost:3000",
+  credentials: true
 }));
 
 // app.use method adds middleware functions to the application's request-response processing pipeline
