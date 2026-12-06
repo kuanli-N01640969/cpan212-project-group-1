@@ -49,7 +49,7 @@ export async function findUserByEmail(email) {
     if (typeof email !== 'string') {
         return null;
     }
-    return User.findOne({ email: email.trim().toLowerCase() });
+    return User.findOne({ email: email.trim().toLowerCase()}).select('+passwordHash');
 }
 
 // Looks up a user by MongoDB _id for requireAuth middleware (using req.session.userId).
