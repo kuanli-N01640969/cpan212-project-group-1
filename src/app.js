@@ -1,3 +1,4 @@
+import 'dotenv/config'; // Load environment variables from .env file
 import express from 'express';
 import cors from "cors";
 import authRoutes from '../api/routes/authRoutes.js'; // Auth router
