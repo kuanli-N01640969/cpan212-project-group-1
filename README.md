@@ -243,3 +243,10 @@ Upserts **12 daily logs** (spanning 2 pages at the default `limit=10`) and **21 
 
 ### AI Usage
 For the development of Milestone 4, I used AI-assisted tools (Google Gemini) to brainstorm how to structure the MongoDB/Mongoose integration cleanly alongside my teammates' existing routes and frontend components without breaking compatibility. I also used it as a learning and debugging reference to better understand concepts like schema validation, query sanitization, indexing, and URL-synced pagination in simpler terms, as well as to troubleshoot minor syntax bugs and local testing issues.
+
+
+### Milestone 5 
+## Kuan (3. Sessions, 5. User Model & Ownership)
+- **Sessions:** Configured `express-session` backed by MongoDB (`connect-mongo`), `httpOnly` / `sameSite: 'lax'` cookie flags, fail-fast `SESSION_SECRET` env check, and `startUserSession` / `endUserSession` helpers.
+- **User model & service:** Implemented `User` schema validation and `toJSON` transform stripping `passwordHash` / `__v`, plus `bcryptjs` (cost 12) helpers in `api/services/userService.js`.
+- **Record ownership:** Updated `DailyLog` and `MealEntry` `userId` fields to `ObjectId` references, built `checkOwner` (`401`/`403` using `.equals()`), enforced ownership across `logController.js` and `mealController.js`, wired `req.user` in `requireAuth.js` across protected routes, and updated `api/scripts/seed.js` to seed two hashed demo users with split logs and meals.
