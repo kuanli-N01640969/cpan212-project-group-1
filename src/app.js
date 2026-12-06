@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from "cors";
+import authRoutes from '../api/routes/authRoutes.js'; // Auth router
 import logRoutes from '../api/routes/logRoutes.js';
 import mealRoutes from '../api/routes/mealRoutes.js';
 import mealItemRoutes from '../api/routes/mealItemRoutes.js';
@@ -9,6 +10,7 @@ import { errorHandler } from "../api/middleware/errorHandler.js";
 import { connectDatabase } from '../api/config/database.js';
 import { mongooseErrorHandler } from "../api/middleware/mongooseErrorHandler.js";
 import { sessionMiddleware } from '../api/config/session.js';
+
 
 export const app = express();
 
@@ -24,6 +26,11 @@ app.use(cors({
 // Order matters: Express runs middleware and routes top to bottom.
 
 app.use(express.json());
+// Attach req.session backed by MongoDB before routes run
+app.use(sessionMiddleware);
+
+// Mount authentication endpoints after session middleware and before 404/error handlers
+app.use('/api/auth', authRoutes);
 
 //the importing file can name the imported variable whatever it wants
 app.use('/api/logs', logRoutes);
