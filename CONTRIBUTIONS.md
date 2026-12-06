@@ -43,3 +43,10 @@ No assigned tasks for M1 (joined the group late)
 - **Pages:** Built the front end code for the pages with the functions that call the API and forms to submit the daily logs.
 - **CSS:** Added a globals.css to style the app. Could still use improvement.
 - **Readme:** Wrote front end readme instructions
+
+### Abeer Rashid — Milestone 5 (Auth API)
+- Added `api/models/User.js` (`name`, unique lowercase `email`, `passwordHash` with `select: false`).
+- Added `api/middleware/rateLimit.js` (`authLimiter`, `limit: 5` per 15 min, `429` JSON response).
+- Implemented `api/controllers/authController.js` (`register`, `login`, `logout`, `me`) using `bcryptjs`, `startUserSession` / `endUserSession`, `calorie.sid` cookie clearing, and identical `401` responses for bad email or password.
+- Added `api/routes/authRoutes.js` wiring `authLimiter`, `validateRegister` / `validateLogin`, and auth handlers.
+- Wired `sessionMiddleware` and `/api/auth` in `src/app.js` with `credentials: true` CORS, and documented setup + `curl` checks in `api/README.md`.
