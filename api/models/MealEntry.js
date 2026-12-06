@@ -11,10 +11,11 @@ const mealEntrySchema = new mongoose.Schema(
             ref: "DailyLog", //populate correspong model 
             require: [true, "Daily log reference is required"],
         },
+        // M5 Updated only owner of record can modify it
         userId: {
-            type: String,
-            trim: true,
-            default: "user-1",
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: [true, 'User is required'],
         },
         category:{
             type: String,

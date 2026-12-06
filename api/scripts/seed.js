@@ -2,17 +2,28 @@ import mongoose from "mongoose";
 import { connectDatabase } from "../config/database.js";
 import { DailyLog } from "../models/DailyLog.js";
 import { MealEntry } from "../models/MealEntry.js";
+import { User } from "../models/User.js";
+import bcrypt from "bcryptjs";
 
-const SEED_USER_ID = "user-1";
+const BCRYPT_COST = 12; 
 
 // Mirrors the server-side calorie calculation in mealController.js.
 const calcCalories = (servings, caloriesPerServing) =>
     Math.round(servings * caloriesPerServing * 100) / 100;
 
+// Two demo accounts for local testing 
+// Passwords are fake demo credentials—never commit real account passwords here.
+const SAMPLE_USERS = [
+    { name: "Alex Rivera", email: "alex@example.com", password: "calorie-demo-alex" },
+    { name: "Jordan Kim", email: "jordan@example.com", password: "calorie-demo-jordan" },
+];
+
+
 // 12 logs across November 2026 (spans 2 pages at the default limit=10)
 // with varied targetCalories (1750–2500) to exercise sorting and range filters.
 const SEED_DATA = [
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-13",
         targetCalories: 2000,
         meals: [
@@ -37,6 +48,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-14",
         targetCalories: 2200,
         meals: [
@@ -61,6 +73,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-15",
         targetCalories: 1850,
         meals: [
@@ -85,6 +98,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-16",
         targetCalories: 2400,
         meals: [
@@ -109,6 +123,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-17",
         targetCalories: 1900,
         meals: [
@@ -124,6 +139,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "alex@example.com",
         date: "2026-11-18",
         targetCalories: 2100,
         meals: [
@@ -148,6 +164,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-19",
         targetCalories: 1750,
         meals: [
@@ -163,6 +180,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-20",
         targetCalories: 2500,
         meals: [
@@ -187,6 +205,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-21",
         targetCalories: 2000,
         meals: [
@@ -202,6 +221,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-22",
         targetCalories: 2300,
         meals: [
@@ -217,6 +237,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-23",
         targetCalories: 1800,
         meals: [
@@ -232,6 +253,7 @@ const SEED_DATA = [
         ],
     },
     {
+        ownerEmail: "jordan@example.com",
         date: "2026-11-24",
         targetCalories: 2200,
         meals: [
@@ -279,74 +301,80 @@ async function seed() {
     try {
         await connectDatabase();
 
-        let logsUpserted = 0;
-        let mealsUpserted = 0;
+        // Sync indexes so MongoDB enforces User's unique email index and DailyLog's indexes.
+        await User.syncIndexes();
+        await DailyLog.syncIndexes();
+        await MealEntry.syncIndexes();
 
+        // Clear all three collections first so re-running npm run seed always gives a clean state
+        await MealEntry.deleteMany({});
+        await DailyLog.deleteMany({});
+        await User.deleteMany({});
+
+        // Hash each demo user's password with bcrypt before inserting, matching registration.
+        const usersToInsert = [];
+        for (const sample of SAMPLE_USERS) {
+            const passwordHash = await bcrypt.hash(sample.password, BCRYPT_COST);
+            usersToInsert.push({
+                name: sample.name,
+                email: sample.email,
+                passwordHash: passwordHash,
+            });
+        }
+        const insertedUsers = await User.insertMany(usersToInsert);
+        console.log("Inserted " + insertedUsers.length + " users");
+
+        
+        // Build and insert DailyLog documents, attaching each log's owner ObjectId by email.
+        const logsToInsert = [];
         for (const entry of SEED_DATA) {
-            // Upsert each daily log by (userId, date) so re-running never creates duplicate days.
-            const log = await DailyLog.findOneAndUpdate(
-                { userId: SEED_USER_ID, date: entry.date },
-                {
-                    $set: {
-                    userId: SEED_USER_ID,
-                    date: entry.date,
-                    targetCalories: entry.targetCalories,
-                    },
-                },
-                {
-                    upsert: true,
-                    returnDocument: "after",
-                    runValidators: true,
-                    setDefaultsOnInsert: true,
+            let owner = null;
+            for (const user of insertedUsers) {
+                if (user.email === entry.ownerEmail) {
+                    owner = user;
                 }
-            );
-            logsUpserted += 1;
+            }
+            logsToInsert.push({
+                userId: owner._id,
+                date: entry.date,
+                targetCalories: entry.targetCalories,
+            });
+        }
+        const insertedLogs = await DailyLog.insertMany(logsToInsert);
+        console.log("Inserted " + insertedLogs.length + " daily logs");
 
+        
+        // Build and insert MealEntry documents linked to each parent DailyLog and its owner.
+        const mealsToInsert = [];
+        for (const entry of SEED_DATA) {
+            let parentLog = null;
+            for (const log of insertedLogs) {
+                if (log.date === entry.date) {
+                    parentLog = log;
+                }
+            }
             for (const meal of entry.meals) {
-            // Upsert each meal by (dailyLogId, category, foodName) to keep meals idempotent too.
-            await MealEntry.findOneAndUpdate(
-                {
-                    dailyLogId: log._id,
+                mealsToInsert.push({
+                    dailyLogId: parentLog._id,
+                    userId: parentLog.userId,
                     category: meal.category,
                     foodName: meal.foodName,
-                },
-                {
-                    $set: {
-                        dailyLogId: log._id,
-                        userId: log.userId,
-                        category: meal.category,
-                        foodName: meal.foodName,
-                        fdcId: meal.fdcId,
-                        servings: meal.servings,
-                        servingSize: meal.servingSize,
-                        servingSizeUnit: meal.servingSizeUnit,
-                        caloriesPerServing: meal.caloriesPerServing,
-                        calculatedCalories: calcCalories(meal.servings, meal.caloriesPerServing),
-                    },
-                },
-                {
-                    upsert: true,
-                    returnDocument: "after",
-                    runValidators: true,
-                    setDefaultsOnInsert: true,
-                }
-            );
-            mealsUpserted += 1;
+                    fdcId: meal.fdcId,
+                    servings: meal.servings,
+                    servingSize: meal.servingSize,
+                    servingSizeUnit: meal.servingSizeUnit,
+                    caloriesPerServing: meal.caloriesPerServing,
+                    calculatedCalories: calcCalories(meal.servings, meal.caloriesPerServing),
+                });
             }
         }
-
-    const [totalLogs, totalMeals] = await Promise.all([
-        DailyLog.countDocuments(),
-        MealEntry.countDocuments(),
-    ]);
-
-    console.log(`Seed complete: processed ${logsUpserted} logs and ${mealsUpserted} meals.`);
-    console.log(`Database totals -> DailyLogs: ${totalLogs}, MealEntries: ${totalMeals}`);
+        const insertedMeals = await MealEntry.insertMany(mealsToInsert);
+        console.log("Inserted " + insertedMeals.length + " meal entries");
     } catch (err) {
         console.error("Seed failed:", err);
         process.exitCode = 1;
     } finally {
-        // Always close the Mongoose connection pool so the CLI script exits cleanly.
+        // Disconnect Mongoose CLI script exits cleanly.
         await mongoose.disconnect();
     }
 }
