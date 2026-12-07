@@ -158,3 +158,43 @@ curl -i -X DELETE http://localhost:4000/api/logs/log-1
 # Delete an unknown log -> 404
 curl -i -X DELETE http://localhost:4000/api/logs/does-not-exist
 ```
+
+## M5: Protected routes and auth validation
+
+All create, update and delete routes now need a signed-in user. Signed-out requests get `401` before validation or any database lookup. The earlier POST, PUT and DELETE examples in this file now need a signed-in session.
+
+### Signed out -> 401
+
+```bash
+curl -i -X POST http://localhost:4000/api/logs -H "Content-Type: application/json" -d '{"date":"2026-12-04","targetCalories":2200}'
+curl -i -X PUT http://localhost:4000/api/logs/000000000000000000000000 -H "Content-Type: application/json" -d '{"targetCalories":2500}'
+curl -i -X DELETE http://localhost:4000/api/logs/000000000000000000000000
+curl -i -X POST http://localhost:4000/api/logs/000000000000000000000000/meals -H "Content-Type: application/json" -d '{}'
+curl -i -X PUT http://localhost:4000/api/meals/000000000000000000000000 -H "Content-Type: application/json" -d '{"servings":3}'
+curl -i -X DELETE http://localhost:4000/api/meals/000000000000000000000000
+```
+
+### Register and login validation -> 400
+
+```bash
+# Bad email and short password
+curl -i -X POST http://localhost:4000/api/auth/register -H "Content-Type: application/json" -d '{"email":"nope","password":"short"}'
+
+# Password over 72 bytes
+curl -i -X POST http://localhost:4000/api/auth/register -H "Content-Type: application/json" -d '{"email":"test@example.com","password":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}'
+
+# Empty login body
+curl -i -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d '{}'
+```
+
+### Signed in (cookie jar)
+
+`jar.txt` holds a session cookie, so it is git-ignored.
+
+```bash
+# Register and save the session cookie
+curl -i -c jar.txt -b jar.txt -X POST http://localhost:4000/api/auth/register -H "Content-Type: application/json" -d '{"name":"Test User","email":"test@example.com","password":"password123"}'
+
+# Create a log while signed in -> 201
+curl -i -c jar.txt -b jar.txt -X POST http://localhost:4000/api/logs -H "Content-Type: application/json" -d '{"date":"2026-12-04","targetCalories":2200}'
+```
