@@ -45,8 +45,15 @@ No assigned tasks for M1 (joined the group late)
 - **Readme:** Wrote front end readme instructions
 
 ## M5 Authentication & Security
+### Abeer Rashid — Milestone 5 (Auth API)
+- Added `api/models/User.js` (`name`, unique lowercase `email`, `passwordHash` with `select: false`).
+- Added `api/middleware/rateLimit.js` (`authLimiter`, `limit: 5` per 15 min, `429` JSON response).
+- Implemented `api/controllers/authController.js` (`register`, `login`, `logout`, `me`) using `bcryptjs`, `startUserSession` / `endUserSession`, `calorie.sid` cookie clearing, and identical `401` responses for bad email or password.
+- Added `api/routes/authRoutes.js` wiring `authLimiter`, `validateRegister` / `validateLogin`, and auth handlers.
+- Wired `sessionMiddleware` and `/api/auth` in `src/app.js` with `credentials: true` CORS, and documented setup + `curl` checks in `api/README.md`.
+
 ### Maliki Cornwall-Douglas (MalikiC-D)
 - **Helmet:** Added `helmet()` middleware to the Express app so API responses are sent with security headers.
 - **Auth validation:** Wrote `validateRegister` and `validateLogin` middleware for the auth routes (valid email, password of at least 8 characters and at most 72 bytes).
-- **Protected routes:** Added `requireAuth` middleware to all log and meal create, update and delete routes, so signed-out requests get a 401.
+- **Protected routes:** Added `requireAuth` to all log and meal create, update and delete routes, so signed-out requests get a 401 (Abeer later extended the middleware to also check the user still exists).
 - **Testing and docs:** Added the 401, validation and cookie jar curl examples to `api/README.md`.

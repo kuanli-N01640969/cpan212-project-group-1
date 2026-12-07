@@ -4,6 +4,7 @@ import { MealEntry } from "../models/MealEntry.js";
 import { HttpError } from "../utils/http-error.js";
 import { findByIdOr404 } from "../utils/findByIdOr404.js";
 import { parseLogQuery } from "../utils/parseLogQuery.js";
+import { checkOwner } from "../utils/checkOwner.js";
 
 // GET /api/logs - List daily logs with allowlisted filtering, sorting, and pagination
 export async function getAllLogs(req, res, next) {
@@ -62,10 +63,14 @@ export async function getLogById(req, res, next) {
 // POST /api/logs - Create a new daily log
 export async function createLog(req, res, next) {
   try {
+    if (!req.user || !req.user._id) {
+      throw new HttpError(401, "Log in to do this");
+    }
     // Pick only allowed fields from req.body so clients cannot overwrite userId or timestamps.
     const { date, targetCalories } = req.body;
 
     const newLog = await DailyLog.create({
+      userId: req.user._id,
       date,
       targetCalories,
     });
@@ -82,11 +87,11 @@ export async function createLog(req, res, next) {
 // PUT /api/logs/:id - Update an existing daily log
 export async function updateLog(req, res, next) {
   try {
-    const { id } = req.params;
-
-    if (!mongoose.isObjectIdOrHexString(id)) {
-      throw new HttpError(404, `Daily log with ID ${id} not found`);
-    }
+    // Load the existing document first (returns 404 for bad ObjectIds or missing records).
+    const existingLog = await findByIdOr404(DailyLog, req.params.id, "Daily log");
+    
+    // 403 Forbidden unless the signed-in user owns this daily log.
+    checkOwner(existingLog, req.user);
 
     const updates = {};
     if (req.body.date !== undefined) updates.date = req.body.date;
@@ -98,10 +103,6 @@ export async function updateLog(req, res, next) {
       returnDocument: "after",
       runValidators: true,
     });
-
-    if (!updatedLog) {
-      throw new HttpError(404, `Daily log with ID ${id} not found`);
-    }
 
     res.status(200).json({
       success: true,
@@ -116,6 +117,9 @@ export async function updateLog(req, res, next) {
 export async function deleteLog(req, res, next) {
   try {
     const log = await findByIdOr404(DailyLog, req.params.id, "Daily log");
+
+    // 403 Forbidden unless the signed-in user owns this daily log.
+    checkOwner(log, req.user);
 
     // Remove child meals first so no orphaned MealEntry documents remain in MongoDB.
     await MealEntry.deleteMany({ dailyLogId: log._id });

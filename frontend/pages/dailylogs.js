@@ -5,9 +5,23 @@ import { searchFood } from "../services/usdaApi";
 import { createLog, updateLog } from "../services/logApi";
 import { toFieldErrorMap } from "../services/apiError";
 import LogBrowser from "../components/LogBrowser";
+import ProtectedRoute from "../components/ProtectedRoute";
+import { useAuth } from "../context/AuthContext";
 
 
 export default function DailyLogs() {
+
+  return ( //ensure daily logs only load to auth user
+    <ProtectedRoute> 
+      <DailyLogsContent />
+    </ProtectedRoute>
+  );
+
+}
+
+function DailyLogsContent() {
+
+  const { user } = useAuth();v
   const [logs, setLogs] = useState([]);
   const [meals, setMeals] = useState([]);
   const [selectedLog, setSelectedLog] = useState(null);
@@ -25,6 +39,12 @@ export default function DailyLogs() {
   const [logRefreshKey, setLogRefreshKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const canEdit = Boolean(
+  user?._id &&
+  selectedLog?.userId &&
+  user._id === selectedLog.userId  //compares signed in user with owner of daily log
+);
 
   useEffect(() => {
     if (!selectedLog?._id) {
@@ -65,6 +85,12 @@ export default function DailyLogs() {
     : 0;
 
   async function handleSaveGoal() {
+    
+    if (!user || (selectedLog && !canEdit)) {
+      setMessage("You do not have permission to modify this log.");
+      return;
+    }
+    
     const goal = Number(calorieGoal);
 
     if (!calorieGoal.trim() || !Number.isInteger(goal) || goal <= 0) {
@@ -239,11 +265,14 @@ export default function DailyLogs() {
           value={calorieGoal}
           onChange={(event) => setCalorieGoal(event.target.value)}
           min="1"
+          disabled={!!selectedLog && !canEdit} //only owner can save, edit, and delete
         />
 
-        <button onClick={handleSaveGoal}>
-          Save
-        </button>
+        {(!selectedLog || canEdit) && ( 
+          <button onClick={handleSaveGoal}>
+            Save
+          </button>
+        )}
 
         {goalFieldErrors.targetCalories && (
           <p style={{ color: "#b91c1c" }}>{goalFieldErrors.targetCalories}</p>
@@ -324,9 +353,11 @@ export default function DailyLogs() {
                 }
               </p>
 
-              <button onClick={handleAddFood}>
-                Add Food
-              </button>
+              {canEdit && (
+                <button onClick={handleAddFood}>
+                  Add Food
+                </button>
+              )}
             </div>
           )}
 
@@ -350,34 +381,36 @@ export default function DailyLogs() {
                       {meal.foodName} - {meal.calculatedCalories} cal
                     </span>
 
-                    {editingMealId === meal._id ? (
-                      <div>
-                        <input
-                          type="number"
-                          value={editGrams}
-                          onChange={(event) => setEditGrams(event.target.value)}
-                          min="1"
-                          placeholder="Grams"
-                        />
+                    {canEdit && (
+                      editingMealId === meal._id ? (
+                        <div>
+                          <input
+                            type="number"
+                            value={editGrams}
+                            onChange={(event) => setEditGrams(event.target.value)}
+                            min="1"
+                            placeholder="Grams"
+                          />
 
-                        <button onClick={() => handleSaveEdit(meal)}>
-                          Save
-                        </button>
+                          <button onClick={() => handleSaveEdit(meal)}>
+                            Save
+                          </button>
 
-                        <button onClick={() => setEditingMealId(null)}>
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="mealButtons">
-                        <button onClick={() => handleEditMeal(meal)}>
-                          Edit
-                        </button>
+                          <button onClick={() => setEditingMealId(null)}>
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="mealButtons">
+                          <button onClick={() => handleEditMeal(meal)}>
+                            Edit
+                          </button>
 
-                        <button onClick={() => handleDeleteMeal(meal._id)}>
-                          Delete
-                        </button>
-                      </div>
+                          <button onClick={() => handleDeleteMeal(meal._id)}>
+                            Delete
+                          </button>
+                        </div>
+                      )
                     )}
                   </div>
                 ))}

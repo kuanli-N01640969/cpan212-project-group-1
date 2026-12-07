@@ -176,8 +176,6 @@ curl -i -X DELETE http://localhost:4000/api/meals/000000000000000000000000
 
 ### Register and login validation -> 400
 
-These need the `/api/auth` routes to use `validateRegister` and `validateLogin`.
-
 ```bash
 # Bad email and short password
 curl -i -X POST http://localhost:4000/api/auth/register -H "Content-Type: application/json" -d '{"email":"nope","password":"short"}'
@@ -191,7 +189,7 @@ curl -i -X POST http://localhost:4000/api/auth/login -H "Content-Type: applicati
 
 ### Signed in (cookie jar)
 
-Needs sessions and the auth routes. `jar.txt` holds a session cookie, so it is git-ignored.
+`jar.txt` holds a session cookie, so it is git-ignored.
 
 ```bash
 # Register and save the session cookie
