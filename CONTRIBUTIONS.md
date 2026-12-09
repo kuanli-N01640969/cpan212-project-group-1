@@ -63,3 +63,10 @@ No assigned tasks for M1 (joined the group late)
 - **Sessions:** Configured `express-session` backed by MongoDB (`connect-mongo`), `httpOnly` / `sameSite: 'lax'` cookie flags, fail-fast `SESSION_SECRET` env check, and `startUserSession` / `endUserSession` helpers.
 - **User model & service:** Implemented `User` schema validation and `toJSON` transform stripping `passwordHash` / `__v`, plus `bcryptjs` (cost 12) helpers in `api/services/userService.js`.
 - **Record ownership:** Updated `DailyLog` and `MealEntry` `userId` fields to `ObjectId` references, built `checkOwner` (`401`/`403` using `.equals()`), enforced ownership across `logController.js` and `mealController.js`, wired `req.user` in `requireAuth.js` across protected routes, and updated `api/scripts/seed.js` to seed two hashed demo users with split logs and meals.
+
+### Owen Fedchenko (Owenfeds)
+#### 6. Frontend Authentication
+- **Register and Login** Created a register page that can be accessed from the sign in page with a link to sign in page if the user already has an account.
+- **Logout & header** Added logout button to header as well as signed in user display. Logout function directs back to sign in page.
+- **User Access** All pages past log in need auth from api to grant access or to load otherwise directed back to sign in page.
+- **Edit, Delete, Create roles** Wrote functions to only allow users with auth from api to get permissions to edit, delete, create and use button functionality.
