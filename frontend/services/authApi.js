@@ -1,6 +1,6 @@
 const API_URL = "http://localhost:4000/api/auth";
 
-async function authRequest(endpoint, method = "GET", body) {
+async function authRequest(endpoint, method = "GET", body) { //auth request to handle all api req from backend
 
     const response = await fetch(`${API_URL}${endpoint}`, {
         method,
