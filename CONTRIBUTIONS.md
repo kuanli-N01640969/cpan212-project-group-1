@@ -57,3 +57,9 @@ No assigned tasks for M1 (joined the group late)
 - **Auth validation:** Wrote `validateRegister` and `validateLogin` middleware for the auth routes (valid email, password of at least 8 characters and at most 72 bytes).
 - **Protected routes:** Added `requireAuth` to all log and meal create, update and delete routes, so signed-out requests get a 401 (Abeer later extended the middleware to also check the user still exists).
 - **Testing and docs:** Added the 401, validation and cookie jar curl examples to `api/README.md`.
+
+### Kuan (kuanli-N01640969) 
+#### 3. Sessions and 5. User Model & Ownership
+- **Sessions:** Configured `express-session` backed by MongoDB (`connect-mongo`), `httpOnly` / `sameSite: 'lax'` cookie flags, fail-fast `SESSION_SECRET` env check, and `startUserSession` / `endUserSession` helpers.
+- **User model & service:** Implemented `User` schema validation and `toJSON` transform stripping `passwordHash` / `__v`, plus `bcryptjs` (cost 12) helpers in `api/services/userService.js`.
+- **Record ownership:** Updated `DailyLog` and `MealEntry` `userId` fields to `ObjectId` references, built `checkOwner` (`401`/`403` using `.equals()`), enforced ownership across `logController.js` and `mealController.js`, wired `req.user` in `requireAuth.js` across protected routes, and updated `api/scripts/seed.js` to seed two hashed demo users with split logs and meals.

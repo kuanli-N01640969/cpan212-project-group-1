@@ -99,7 +99,7 @@ export async function updateLog(req, res, next) {
 
     // returnDocument: "after" returns the updated document (Mongoose 9 standard);
     // runValidators: true ensures schema validation still runs on updates.
-    const updatedLog = await DailyLog.findByIdAndUpdate(id, updates, {
+    const updatedLog = await DailyLog.findByIdAndUpdate(existingLog._id, updates, {
       returnDocument: "after",
       runValidators: true,
     });
