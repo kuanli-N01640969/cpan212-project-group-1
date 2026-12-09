@@ -3,6 +3,7 @@ import { DailyLog } from "../models/DailyLog.js";
 import { MealEntry, MEAL_CATEGORIES } from "../models/MealEntry.js";
 import { HttpError } from "../utils/http-error.js";
 import { findByIdOr404 } from "../utils/findByIdOr404.js";
+import { checkOwner } from "../utils/checkOwner.js";
 
 // The server calculates this: servings * caloriesPerServing (clients can't send it)
 const calcCalories = (servings, caloriesPerServing) =>
@@ -77,6 +78,9 @@ export async function addMealToLog(req, res, next) {
     try {
         const log = await findByIdOr404(DailyLog, req.params.logId, "Daily log");
 
+        // Only the owner of this daily log can add meals to it (returns 401 if signed out, 403 if another user).
+        checkOwner(log, req.user);
+
         const { category, foodName, fdcId, servings, servingSize, servingSizeUnit, caloriesPerServing } = req.body;
         
         const newMeal = await MealEntry.create({
@@ -122,6 +126,9 @@ export async function updateMeal(req, res, next) {
     try {
         const meal = await findByIdOr404(MealEntry, req.params.id, "Meal entry");
 
+        // 403 Forbidden unless the signed-in user owns this meal entry.
+        checkOwner(meal, req.user);
+
         const allowedFields = ["category", "foodName", "fdcId", "servings", "servingSize", "servingSizeUnit", "caloriesPerServing"];
         for (const field of allowedFields) {
             if (req.body[field] !== undefined) meal[field] = req.body[field];
@@ -142,6 +149,9 @@ export async function updateMeal(req, res, next) {
 export async function deleteMeal(req, res, next) {
     try {
         const meal = await findByIdOr404(MealEntry, req.params.id, "Meal entry");
+
+        // 403 Forbidden unless the signed-in user owns this meal entry.
+        checkOwner(meal, req.user);
         await meal.deleteOne();
 
         res.status(204).send();

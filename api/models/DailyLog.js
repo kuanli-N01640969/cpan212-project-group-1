@@ -12,11 +12,11 @@ function isRealCalendarDate(value) {
 //Define structure and validation rules for daily log
 const dailyLogSchema = new mongoose.Schema(
     {
-        //Temporary user ID until M5 Authentication
+        // M5 Updated only owner of record can modify it
         userId: {
-            type: String,
-            trim: true,
-            default: "user-1",
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: [true, 'User is required'],
         },
         date: {
             type: String,
@@ -53,6 +53,7 @@ const dailyLogSchema = new mongoose.Schema(
 dailyLogSchema.index({date: 1, _id: 1});
 dailyLogSchema.index({targetCalories: 1, _id: 1});
 dailyLogSchema.index({createdAt: 1, _id: 1});
+dailyLogSchema.index({ userId: 1, date: -1 });
 
 //Provide application access to database operations
 export const DailyLog = mongoose.model("DailyLog", dailyLogSchema);
