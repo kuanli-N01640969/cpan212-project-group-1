@@ -1,6 +1,7 @@
 import 'dotenv/config'; // Load environment variables from .env file
 import express from 'express';
 import cors from "cors";
+import helmet from "helmet";
 import authRoutes from '../api/routes/authRoutes.js'; // Auth router
 import logRoutes from '../api/routes/logRoutes.js';
 import mealRoutes from '../api/routes/mealRoutes.js';
@@ -14,6 +15,9 @@ import { sessionMiddleware } from '../api/config/session.js';
 
 
 export const app = express();
+
+// Security headers on every response (goes first so errors and 404s get them too)
+app.use(helmet());
 
 // Trust 1 proxy hop (Next.js rewrites / Render) so secure session cookies and req.ip work properly.
 app.set('trust proxy', 1);

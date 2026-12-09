@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { getMealsForLog, addMealToLog } from "../controllers/mealController.js";
 import { validateMeal } from "../middleware/validateMeal.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = Router();
 
@@ -8,6 +9,6 @@ const router = Router();
 router.get('/:logId/meals', getMealsForLog);
 
 // POST /api/logs/:logId/meals
-router.post('/:logId/meals', validateMeal, addMealToLog);
+router.post('/:logId/meals', requireAuth, validateMeal, addMealToLog);
 
 export default router;

@@ -154,3 +154,6 @@ vite.config.ts.timestamp-*
 # OS files
 .DS_Store
 Thumbs.db
+
+# curl cookie jar (holds a session cookie)
+jar.txt
