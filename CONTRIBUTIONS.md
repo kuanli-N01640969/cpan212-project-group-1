@@ -70,3 +70,4 @@ No assigned tasks for M1 (joined the group late)
 - **Logout & header** Added logout button to header as well as signed in user display. Logout function directs back to sign in page.
 - **User Access** All pages past log in need auth from api to grant access or to load otherwise directed back to sign in page.
 - **Edit, Delete, Create roles** Wrote functions to only allow users with auth from api to get permissions to edit, delete, create and use button functionality.
+
