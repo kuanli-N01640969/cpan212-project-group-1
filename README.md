@@ -244,9 +244,71 @@ Upserts **12 daily logs** (spanning 2 pages at the default `limit=10`) and **21 
 ### AI Usage
 For the development of Milestone 4, I used AI-assisted tools (Google Gemini) to brainstorm how to structure the MongoDB/Mongoose integration cleanly alongside my teammates' existing routes and frontend components without breaking compatibility. I also used it as a learning and debugging reference to better understand concepts like schema validation, query sanitization, indexing, and URL-synced pagination in simpler terms, as well as to troubleshoot minor syntax bugs and local testing issues.
 
-
 ### Milestone 5 
 ## Kuan (3. Sessions, 5. User Model & Ownership)
 - **Sessions:** Configured `express-session` backed by MongoDB (`connect-mongo`), `httpOnly` / `sameSite: 'lax'` cookie flags, fail-fast `SESSION_SECRET` env check, and `startUserSession` / `endUserSession` helpers.
 - **User model & service:** Implemented `User` schema validation and `toJSON` transform stripping `passwordHash` / `__v`, plus `bcryptjs` (cost 12) helpers in `api/services/userService.js`.
 - **Record ownership:** Updated `DailyLog` and `MealEntry` `userId` fields to `ObjectId` references, built `checkOwner` (`401`/`403` using `.equals()`), enforced ownership across `logController.js` and `mealController.js`, wired `req.user` in `requireAuth.js` across protected routes, and updated `api/scripts/seed.js` to seed two hashed demo users with split logs and meals.
+
+### Abeer Rashid (AbeerRashid)
+
+### Additional environment variables
+- `MONGODB_URI`: MongoDB connection string (include the database name before `?` and allowlist your IP in Atlas).
+- `SESSION_SECRET`: Long random secret used by `express-session` to sign the `calorie.sid` cookie.
+- `CLIENT_ORIGIN`: Frontend origin allowed by CORS with `credentials: true` (defaults to `http://localhost:3000`).
+
+### Auth endpoints & implementation notes
+| Method | Path | Description | Success | Errors |
+|---|---|---|---|---|
+| POST | `/api/auth/register` | Register a user, hash password (`bcryptjs`), start session | 201 | 400, 409, 429 |
+| POST | `/api/auth/login` | Authenticate user and start session (identical 401 for bad email/password) | 200 | 400, 401, 429 |
+| POST | `/api/auth/logout` | Destroy MongoDB session and clear `calorie.sid` cookie | 200 | 500 |
+| GET | `/api/auth/me` | Return current signed-in user from session | 200 | 401 |
+
+- **`User` model (`api/models/User.js`):** Defines `name`, normalized lowercase unique `email`, and `passwordHash` (`select: false` so password hashes stay hidden from standard queries unless selected with `.select('+passwordHash')`).
+- **Rate limiting (`api/middleware/rateLimit.js`):** Uses `express-rate-limit` (`limit: 5` per 15 minutes) on auth routes and returns HTTP `429` on excess requests.
+- **Session & CORS wiring (`src/app.js`):** Configures `cors` with `credentials: true`, runs `express.json()` and `sessionMiddleware` (`connect-mongo`), and mounts `/api/auth` before `notFound` and error handlers.
+
+### M5 `curl` verification (using cookie jar `jar.txt`)
+
+```bash
+{
+  rm -f jar.txt
+
+  # 1. Signed-out /me -> 401
+  curl -i -s http://localhost:4000/api/auth/me
+  printf "\n\n"
+
+  # 2. Register and save session cookie to jar.txt -> 201
+  curl -i -s -c jar.txt -b jar.txt \
+    -X POST http://localhost:4000/api/auth/register \
+    -H "Content-Type: application/json" \
+    -d '{"name":"Test User","email":"demo_m5_dec6@example.com","password":"Password123!"}'
+  printf "\n\n"
+
+  # 3. Signed-in /me using saved cookie -> 200
+  curl -i -s -c jar.txt -b jar.txt http://localhost:4000/api/auth/me
+  printf "\n\n"
+
+  # 4. Logout and destroy session -> 200
+  curl -i -s -c jar.txt -b jar.txt -X POST http://localhost:4000/api/auth/logout
+  printf "\n\n"
+
+  # 5. /me after logout -> 401
+  curl -i -s -c jar.txt -b jar.txt http://localhost:4000/api/auth/me
+  printf "\n\n"
+
+  # 6. Login with bad email vs bad password -> both return 401 with identical message
+  curl -i -s -X POST http://localhost:4000/api/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"nobody@example.com","password":"Password123!"}'
+  printf "\n\n"
+
+  curl -i -s -X POST http://localhost:4000/api/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"demo_m5_dec6@example.com","password":"WrongPassword!"}'
+  printf "\n\n"
+
+  # Clean up temporary cookie file
+  rm -f jar.txt
+}
