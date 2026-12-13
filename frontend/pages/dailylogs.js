@@ -21,7 +21,7 @@ export default function DailyLogs() {
 
 function DailyLogsContent() {
 
-  const { user } = useAuth();v
+  const { user } = useAuth();
   const [logs, setLogs] = useState([]);
   const [meals, setMeals] = useState([]);
   const [selectedLog, setSelectedLog] = useState(null);
@@ -41,9 +41,9 @@ function DailyLogsContent() {
   const [error, setError] = useState("");
 
   const canEdit = Boolean(
-  user?._id &&
+  user?.id &&
   selectedLog?.userId &&
-  user._id === selectedLog.userId  //compares signed in user with owner of daily log
+  String(user.id) === String(selectedLog.userId)  //compares signed in user with owner of daily log (API returns user.id)
 );
 
   useEffect(() => {
