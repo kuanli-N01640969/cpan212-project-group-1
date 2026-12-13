@@ -1,6 +1,6 @@
 import { createApiError } from "./apiError";
 
-const API_URL = "http://localhost:4000/api/logs";
+const API_URL = "/api/logs";
 
 // GET all logs
 export async function getAllLogs(params = {}) {
@@ -93,4 +93,4 @@ export async function deleteLog(id) {
   }
 
   return true;
-}
+}
