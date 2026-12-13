@@ -11,11 +11,82 @@ Owen Fedchenko (owenfdeds): https://youtu.be/gTUOPDgXm9k
 
 # cpan212-project-group-1
 # Calorie Goal Tracker
+
+Calorie Goal Tracker is a web app where signed-in users set a daily calorie goal, log the foods they eat (searched from the USDA FoodData Central API) and see how many calories they have left for the day.
+
+## Live site (M6)
+
+| What | URL |
+| --- | --- |
+| Web app (Vercel) | https://calorie-goal-tracker.vercel.app |
+| API (Render) | https://cpan212-project-group-1.onrender.com |
+
+Use the production address above. Vercel's preview and deployment-specific URLs ask visitors to log in.
+
+The API runs on Render's free plan, which sleeps when idle, so the first request after a quiet period can take up to about a minute.
+
+### Test account
+
+- Email: `alex@example.com`
+- Password: `calorie-demo-alex`
+
+This account already owns six daily logs with meals (the seed data). A second seeded account, `jordan@example.com` / `calorie-demo-jordan`, owns the other six logs, so while signed in as Alex you can see that another user's logs are read-only. These passwords are demo-only and are not used anywhere else.
+
+### Presentation video
+
+Link (5 to 8 minutes, unlisted on YouTube): to be added after the group recording.
+
 ## Team Members
 - Kuan Yi Li @kuanli-N01640969
 - Abeer Rashid @AbeerRashid
 - Owen Fedchenko @owenfeds
 - Maliki Cornwall-Douglas @MalikiC-D
+
+## What each member built
+
+- **Kuan Yi Li** (@kuanli-N01640969): project proposal (problem, users, data model), MongoDB persistence, sessions, user model and record ownership, and the Render and Atlas setup.
+- **Abeer Rashid** (@AbeerRashid): USDA API research and endpoint list, Express app core and error handling, and the authentication API (register, login, logout, current user, rate limiting).
+- **Owen Fedchenko** (@owenfeds): wireframes and the Next.js frontend (pages, API service modules, navigation), plus the frontend authentication (register, login, logout, protected pages).
+- **Maliki Cornwall-Douglas** (@MalikiC-D): logs and meals CRUD with validation and API testing docs (M2), Helmet, auth validation and protected routes (M5), and the Vercel deployment with the `/api` rewrites (M6).
+
+`CONTRIBUTIONS.md` has the detail for each milestone.
+
+## Tech stack
+
+- Frontend: Next.js 16 (Pages Router) and React 19, deployed on Vercel Hobby
+- API: Node.js 24 and Express 5, deployed as a Render free web service
+- Database: MongoDB Atlas (database `calorie_tracker`) with Mongoose
+- Auth and security: `express-session` with `connect-mongo` (cookie `calorie.sid`), `bcryptjs`, `helmet`, `express-rate-limit`, `express-validator`
+- External data: USDA FoodData Central API
+
+## How it is deployed
+
+- The browser only talks to the Vercel site. `frontend/next.config.mjs` rewrites `/api/*` to the Render API, so the session cookie stays on the Vercel domain and no cross-site requests are needed.
+- Environment variables are set in each host, not in code. Render: `PORT`, `USDA_API_KEY`, `MONGODB_URI`, `SESSION_SECRET`, `CLIENT_ORIGIN`, `NODE_ENV`. Vercel: `API_URL` (the Render URL, with no trailing slash).
+
+## Run it locally
+
+You need Node.js 24 and a MongoDB connection string (a local MongoDB or an Atlas database).
+
+**API (port 4000)**
+
+1. In the repo root run `npm install`.
+2. Copy `.env.example` to `.env` and fill in `USDA_API_KEY`, `MONGODB_URI`, `SESSION_SECRET`, `CLIENT_ORIGIN` (`http://localhost:3000`) and `PORT` (`4000`).
+3. Load the sample data and the two demo accounts with `npm run seed`.
+4. Start the API with `npm run dev`.
+
+**Web app (port 3000)**
+
+1. Run `cd frontend` and then `npm install`.
+2. Optional: set `API_URL` if the API is not at `http://localhost:4000`.
+3. Start the app with `npm run dev` and open http://localhost:3000.
+
+## Known problems
+
+- The API sleeps on Render's free plan, so the first request after idle time is slow.
+- Register and login are limited to 5 attempts per 15 minutes. The web app proxies API calls through Vercel, so visitors may share one counter and see a "too many requests" message until the window passes.
+- USDA search results show calories without a verified serving basis (the page says "serving basis not verified"). Quantities are entered in grams and treated as per 100 g.
+- The M2 sections lower in this README are kept for history. They describe the first version, which stored data in memory. The app now stores data in MongoDB Atlas.
 
 ## M2 EXPRESS REST API
 ### Abeer Rashid (AbeerRashid)
