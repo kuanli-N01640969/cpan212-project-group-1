@@ -63,6 +63,7 @@ Link (5 to 8 minutes, unlisted on YouTube): to be added after the group recordin
 
 - The browser only talks to the Vercel site. `frontend/next.config.mjs` rewrites `/api/*` to the Render API, so the session cookie stays on the Vercel domain and no cross-site requests are needed.
 - Environment variables are set in each host, not in code. Render: `PORT`, `USDA_API_KEY`, `MONGODB_URI`, `SESSION_SECRET`, `CLIENT_ORIGIN`, `NODE_ENV`. Vercel: `API_URL` (the Render URL, with no trailing slash).
+- **Database network access (`0.0.0.0/0`):** Because Render's free tier does not provide static outbound IP addresses, MongoDB Atlas Network Access is configured to allow `0.0.0.0/0`. Allowing all IPs widens the network surface area beyond a fixed IP allowlist. To mitigate this risk, the production cluster is protected by TLS encryption in transit, a dedicated app-only database user scoped to read/write permissions (rather than an Atlas admin account), a separate production password, and environment-managed secrets that are never committed to Git.
 
 ## Run it locally
 

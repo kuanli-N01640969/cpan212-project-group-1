@@ -78,3 +78,13 @@ No assigned tasks for M1 (joined the group late)
 - **Next.js upgrade:** Upgraded Next.js from 16.4.3 to 16.5.1 because `npm audit` flags 16.4.3 and the production build would not run on it.
 - **Fixes found while testing the live site:** Removed a stray character in `frontend/pages/dailylogs.js` that crashed the Daily Logs page, and changed the owner check to use `user.id` (what the API returns) instead of `user._id`, which had hidden Add Food, Edit, Delete and Save for every user.
 - **Documentation:** Added the live URLs, test account, tech stack, deployment notes, local run steps and known problems to the README.
+---
+### Kuan Yi Li (kuanli-N01640969)
+#### 1. API on Render 2. Database on Atlas and 11. Beyond checklist
+- **Render API deployment:** Deployed the Express backend to https://cpan212-project-group-1.onrender.com on Node `24.x` and configured production environment variables (`NODE_ENV`, `MONGODB_URI`, `SESSION_SECRET`, `CLIENT_ORIGIN`, and `USDA_API_KEY`).
+- **Backend production prep:** Pinned Node `"24.x"` and fixed the `dev`/`start` entry scripts to `src/app.js` in `package.json`, switched `cors()` in `src/app.js` from hard-coded localhost to `process.env.CLIENT_ORIGIN` alongside `trust proxy` for Render HTTPS cookies, and updated `.env.example` with all required placeholder keys.
+- **MongoDB Atlas production setup:** Created a dedicated app-only database user with read/write access and a separate production password, configured `0.0.0.0/0` network access for Render's dynamic IPs, and verified the seeded database and `connect-mongo` session store in production.
+- **Production verification & branch integration:** Ran end-to-end production tests against both Render and Vercel (public reads, `Helmet` headers, `HttpOnly`/`SameSite=Lax`/`Secure` session cookies, Atlas session persistence, CRUD, `403` ownership checks, and USDA search), resolved `CONTRIBUTIONS.md` merge conflicts, and merged the M6 deployment updates into `dev`.
+- **Dark mode (Beyond the Checklist):** Added a persistent Light/Dark Mode toggle in `frontend/components/navbar.js` backed by `localStorage` and a `body.dark-mode` stylesheet override block in `frontend/styles/globals.css`.
+- **AI Use**
+AI tools were used as a development and debugging assistant for explaining Express/Next.js deployment concepts (such as reverse-proxy `trust proxy` headers, `Secure` cookie behavior, and Render/Atlas configuration), and troubleshooting merge conflicts and startup errors.
