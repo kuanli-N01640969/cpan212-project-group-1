@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:4000/api/usda";
+const API_URL = "/api/usda";
 
 export async function searchFood(query) {
   const response = await fetch(
@@ -11,4 +11,4 @@ export async function searchFood(query) {
 
   const result = await response.json();
   return result.data;
-}
+}

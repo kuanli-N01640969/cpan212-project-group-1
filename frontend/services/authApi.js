@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:4000/api/auth";
+// Same-origin path: next.config.mjs forwards /api/* to the Express API.
+const API_URL = "/api/auth";
 
 async function authRequest(endpoint, method = "GET", body) { //auth request to handle all api req from backend
 

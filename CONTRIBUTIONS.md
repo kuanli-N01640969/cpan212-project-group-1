@@ -70,3 +70,11 @@ No assigned tasks for M1 (joined the group late)
 - **Logout & header** Added logout button to header as well as signed in user display. Logout function directs back to sign in page.
 - **User Access** All pages past log in need auth from api to grant access or to load otherwise directed back to sign in page.
 - **Edit, Delete, Create roles** Wrote functions to only allow users with auth from api to get permissions to edit, delete, create and use button functionality.
+
+## M6 Deployment, Presentation and Walkthrough
+### Maliki Cornwall-Douglas (MalikiC-D)
+- **Vercel deployment:** Deployed the Next.js app to Vercel Hobby at https://calorie-goal-tracker.vercel.app and set the `API_URL` environment variable to the Render API URL.
+- **API proxy:** Added the `/api` rewrite in `frontend/next.config.mjs` and replaced the hard-coded `http://localhost:4000` URLs in the four service modules with same-origin `/api/...` paths, so the session cookie stays on the Vercel domain and the browser needs no cross-site requests.
+- **Next.js upgrade:** Upgraded Next.js from 16.4.3 to 16.5.1 because `npm audit` flags 16.4.3 and the production build would not run on it.
+- **Fixes found while testing the live site:** Removed a stray character in `frontend/pages/dailylogs.js` that crashed the Daily Logs page, and changed the owner check to use `user.id` (what the API returns) instead of `user._id`, which had hidden Add Food, Edit, Delete and Save for every user.
+- **Documentation:** Added the live URLs, test account, tech stack, deployment notes, local run steps and known problems to the README.
