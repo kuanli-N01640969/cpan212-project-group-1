@@ -45,4 +45,4 @@ export function getCurrentUser() {
 
     return authRequest("/me");
 
-}
+}
