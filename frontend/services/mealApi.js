@@ -1,7 +1,7 @@
 import { createApiError } from "./apiError";
 
-const API_URL = "http://localhost:4000/api/logs";
-const MEAL_ITEM_URL = "http://localhost:4000/api/meals";
+const API_URL = "/api/logs";
+const MEAL_ITEM_URL = "/api/meals";
 
 // Get all meals for a daily log
 export async function getMealsForLog(logId) {
@@ -79,4 +79,4 @@ export async function updateMeal(mealId, mealData) {
 
   const result = await response.json();
   return result.data;
-}
+}
