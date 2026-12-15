@@ -78,3 +78,7 @@ No assigned tasks for M1 (joined the group late)
 - **Next.js upgrade:** Upgraded Next.js from 16.4.3 to 16.5.1 because `npm audit` flags 16.4.3 and the production build would not run on it.
 - **Fixes found while testing the live site:** Removed a stray character in `frontend/pages/dailylogs.js` that crashed the Daily Logs page, and changed the owner check to use `user.id` (what the API returns) instead of `user._id`, which had hidden Add Food, Edit, Delete and Save for every user.
 - **Documentation:** Added the live URLs, test account, tech stack, deployment notes, local run steps and known problems to the README.
+
+### Owen Fedchenko (Owenfeds)
+- **CSS:** Updated global css to modern look, green color scheme, modern fonts
+- **Mobile Implementation:** Made sure app works on phone with mobile css.
