@@ -34,7 +34,11 @@ This account already owns six daily logs with meals (the seed data). A second se
 
 ### Presentation video
 
-Link (5 to 8 minutes, unlisted on YouTube): to be added after the group recording.
+Link (unlisted on YouTube): https://www.youtube.com/watch?v=DHT-zhZhFq0
+
+## Beyond the checklist
+
+**Dark mode**, built by Kuan Yi Li. A **Toggle Theme** button in the navigation bar switches the app between the light and dark colour themes. The choice is saved in the browser (`localStorage`), so it is restored on every page and on the next visit.
 
 ## Team Members
 - Kuan Yi Li @kuanli-N01640969
