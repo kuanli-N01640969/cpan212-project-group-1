@@ -1,17 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Global Styling */
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7f5;
+  color: #26332d;
 }
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Navbar */
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #586c83;
+  background-color: #2e7d5b;
   padding: 18px 40px;
   color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .navbar h2 {
@@ -32,18 +46,20 @@ body {
   text-decoration: none;
   font-size: 15px;
   padding: 10px 15px;
-  border-radius: 5px;
+  border-radius: 8px;
   transition: background-color 0.2s;
 }
 
 .navLinks a:hover {
-  background-color: #405367;
+  background-color: #205c43;
 }
 
 .navLinks a.active {
-  background-color: #405367;
+  background-color: #205c43;
   font-weight: bold;
 }
+
+/* Daily Logs Page */
 
 .dailyLogs {
   max-width: 1200px;
@@ -54,49 +70,54 @@ body {
 }
 
 .dailyLogs h1 {
-  color: #333;
+  color: #26332d;
   margin-bottom: 25px;
 }
 
 .dailyLogs h3 {
-  color: #586c83;
+  color: #2e7d5b;
   margin-top: 0;
 }
 
 .logSection {
   background-color: white;
-  padding: 20px;
+  padding: 25px;
   margin-bottom: 20px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
+  border-radius: 12px;
+  border: 1px solid #dce5df;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .dailyLogs input,
 .dailyLogs select {
   padding: 10px;
   margin: 5px 10px 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 1px solid #ccd8d0;
+  border-radius: 8px;
+  background-color: #fcfdfc;
   font-size: 14px;
 }
 
 .dailyLogs button {
-  background-color: #768aa1;
+  background-color: #2e7d5b;
   color: white;
   border: none;
-  padding: 8px 15px;
+  padding: 10px 15px;
   margin: 5px;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .dailyLogs button:hover {
-  background-color: #405367;
+  background-color: #205c43;
 }
 
+/* Meal Items */
+
 .mealItem {
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5ebe7;
 }
 
 .mealButtons {
@@ -112,15 +133,23 @@ body {
   border-bottom: none;
 }
 
+/* Calorie Summary */
+
+.calorieSummary {
+  background-color: #e8f3ec;
+  padding: 20px;
+  border-radius: 12px;
+  color: #205c43;
+}
+
 .calorieSummary p {
   margin: 8px 0;
 }
 
 .foodResult {
-  padding: 10px;
-  border-bottom: 1px solid #eee;
+  padding: 12px;
+  border-bottom: 1px solid #e5ebe7;
 }
-
 
 /* Sign In Page */
 
@@ -138,13 +167,15 @@ body {
   padding: 35px;
   width: 100%;
   max-width: 400px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .signInBox h1 {
   text-align: center;
-  color: #586c83;
+  color: #2e7d5b;
   margin-top: 0;
   margin-bottom: 25px;
 }
@@ -154,8 +185,9 @@ body {
   width: 100%;
   padding: 12px;
   margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 1px solid #ccd8d0;
+  border-radius: 8px;
+  background-color: #fcfdfc;
   box-sizing: border-box;
   font-size: 14px;
 }
@@ -163,115 +195,352 @@ body {
 .signInBox button {
   width: 100%;
   padding: 12px;
-  background-color: #586c83;
+  background-color: #2e7d5b;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 15px;
+  transition: background-color 0.2s;
 }
 
 .signInBox button:hover {
-  background-color: #6b8aac;
+  background-color: #205c43;
 }
 
 /* Nutritional Information Page */
 
 .nutritionInfo {
-  margin: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .nutritionInfo h1 {
-  color: #333;
+  color: #26332d;
   margin-bottom: 25px;
 }
 
 .nutritionInfo input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 12px;
+  border: 1px solid #ccd8d0;
+  border-radius: 8px;
+  background-color: #fcfdfc;
   margin-right: 10px;
+  font-size: 14px;
 }
 
 .nutritionInfo button {
-  padding: 10px 15px;
-  background-color: #586c83;
+  padding: 12px 20px;
+  background-color: #2e7d5b;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .nutritionInfo button:hover {
-  background-color: #405367;
+  background-color: #205c43;
 }
+
+/* About Us Page */
 
 .aboutUs {
-  margin: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
   text-align: left;
+  box-sizing: border-box;
+  line-height: 1.6;
 }
 
+.aboutUs h1 {
+  color: #26332d;
+}
+
+/* Register Page */
+
 .register-container {
-    max-width: 400px;
-    margin: 60px auto;
-    padding: 30px;
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .register-container h1 {
-    text-align: center;
-    margin-bottom: 25px;
+  text-align: center;
+  color: #2e7d5b;
+  margin-bottom: 25px;
 }
 
 .register-container form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .register-container input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 16px;
+  padding: 12px;
+  border: 1px solid #ccd8d0;
+  border-radius: 8px;
+  background-color: #fcfdfc;
+  font-size: 16px;
 }
 
 .register-container button {
-    padding: 12px;
-    background-color: #586c83;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 10px;
-    font-size: 15;
+  padding: 12px;
+  background-color: #2e7d5b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 15px;
+  transition: background-color 0.2s;
 }
 
 .register-container button:hover {
-  background-color: #6b8aac;
+  background-color: #205c43;
 }
 
 .register-container p {
-    text-align: center;
-    margin-top: 20px;
+  text-align: center;
+  margin-top: 20px;
 }
+
+/* Input Focus Styling */
+
+.dailyLogs input:focus,
+.dailyLogs select:focus,
+.signInBox input:focus,
+.nutritionInfo input:focus,
+.register-container input:focus {
+  outline: none;
+  border-color: #2e7d5b;
+  box-shadow: 0 0 0 3px rgba(46, 125, 91, 0.1);
+}
+
+/* Error Messages */
 
 .error-message {
-    color: red;
+  color: #c62828;
 }
 
+/* Logout Button */
+
 .logoutButton {
-    background-color: transparent;
-    color: inherit;
-    border: 1px solid currentColor;
-    border-radius: 5px;
-    padding: 8px 15px;
-    cursor: pointer;
-    font-size: 16px;
+  background-color: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
 }
 
 .logoutButton:hover {
-    opacity: 0.7;
+  background-color: #205c43;
+}
+
+/* Mobile Styling */
+
+@media screen and (max-width: 768px) {
+
+  /* Navbar */
+
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .navbar h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .navLinks {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .navLinks a {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  /* Daily Logs Page */
+
+  .dailyLogs {
+    width: 100%;
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  .dailyLogs h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .logSection {
+    padding: 15px;
+  }
+
+  .dailyLogs input,
+  .dailyLogs select {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5px 0 10px;
+    font-size: 16px;
+  }
+
+  .dailyLogs button {
+    padding: 10px 15px;
+  }
+
+  .mealButtons {
+    flex-wrap: wrap;
+  }
+
+  .mealItem {
+    overflow-wrap: break-word;
+  }
+
+  .foodResult {
+    overflow-wrap: break-word;
+  }
+
+  .calorieSummary {
+    padding: 15px;
+  }
+
+  /* Sign In Page */
+
+  .signInPage {
+    min-height: auto;
+    padding: 30px 15px;
+  }
+
+  .signInBox {
+    padding: 25px;
+  }
+
+  .signInBox input {
+    font-size: 16px;
+  }
+
+  /* Nutritional Information Page */
+
+  .nutritionInfo {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .nutritionInfo h1 {
+    font-size: 24px;
+  }
+
+  .nutritionInfo input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .nutritionInfo button {
+    width: 100%;
+  }
+
+  /* About Us Page */
+
+  .aboutUs {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  /* Register Page */
+
+  .register-container {
+    margin: 30px auto;
+    padding: 20px;
+    width: calc(100% - 30px);
+  }
+
+  /* Logout Button */
+
+  .logoutButton {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+  color-scheme: dark;
+  background-color: #121212;
+  color: #f1f5f9;
+}
+
+body.dark-mode .navbar {
+  background-color: #1e293b;
+}
+
+body.dark-mode .logSection,
+body.dark-mode .signInBox,
+body.dark-mode .register-container {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .dailyLogs h1,
+body.dark-mode .nutritionInfo h1,
+body.dark-mode .aboutUs h1,
+body.dark-mode .register-container h1 {
+  color: #f8fafc;
+}
+
+body.dark-mode .dailyLogs h3,
+body.dark-mode .signInBox h1,
+body.dark-mode .aboutUs h3 {
+  color: #93b7dc;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+body.dark-mode .mealItem,
+body.dark-mode .foodResult {
+  border-bottom-color: #334155;
+}
+
+body.dark-mode hr {
+  border-color: #334155;
+}
+
+body.dark-mode a {
+  color: #93c5fd;
+}
+
+body.dark-mode .navLinks a {
+  color: white;
+}
+
+body.dark-mode .error-message {
+  color: #f87171;
 }
 
 /* Dark Mode Overrides */
