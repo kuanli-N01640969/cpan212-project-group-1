@@ -1,18 +1,21 @@
-## M2 Video recordings
-Maliki Cornwall-Douglas and Abeer Rashid: https://youtu.be/SH_FgKN1pHE
-- live demo
-- Abeer Rashid @AbeerRashid
-- Maliki Cornwall-Douglas @MalikiC-D
-
-## M3 Video recordings
-
-Owen Fedchenko (owenfdeds): https://youtu.be/gTUOPDgXm9k
-- live demo
-
 # cpan212-project-group-1
 # Calorie Goal Tracker
 
 Calorie Goal Tracker is a web app where signed-in users set a daily calorie goal, log the foods they eat (searched from the USDA FoodData Central API) and see how many calories they have left for the day.
+
+## Screenshots
+
+### Sign In
+![Sign In Page](screenshots/signin.png)
+
+### Daily Logs & Calorie Summary
+![Daily Logs Page](screenshots/daily-logs.png)
+
+### USDA Nutritional Information Search
+![Nutritional Information Search](screenshots/nutrition-search.png)
+
+### Persistent Dark Mode (Beyond the Checklist)
+![Dark Mode View](screenshots/dark-mode.png)
 
 ## Live site (M6)
 
@@ -33,12 +36,28 @@ The API runs on Render's free plan, which sleeps when idle, so the first request
 This account already owns six daily logs with meals (the seed data). A second seeded account, `jordan@example.com` / `calorie-demo-jordan`, owns the other six logs, so while signed in as Alex you can see that another user's logs are read-only. These passwords are demo-only and are not used anywhere else.
 
 ### Presentation video
+#### M2 Video recordings
+Maliki Cornwall-Douglas and Abeer Rashid: https://youtu.be/SH_FgKN1pHE
+- live demo
+- Abeer Rashid @AbeerRashid
+- Maliki Cornwall-Douglas @MalikiC-D
+---
+#### M3 Video recordings
+Owen Fedchenko (owenfdeds): https://youtu.be/gTUOPDgXm9k
+- live demo
+---
+#### M4 Video recordings
+Kuan Yi Li @kuanli-N01640969: https://youtu.be/2uO9g7ZI8Io
+- live demo
+---
+#### M5 Video recordings
+All Members: https://www.youtube.com/watch?v=RCyB522hvfs
+- live demo
+---
+#### M6 Video recordings
+All Members: https://www.youtube.com/watch?v=DHT-zhZhFq0
+- live demo
 
-Link (unlisted on YouTube): https://www.youtube.com/watch?v=DHT-zhZhFq0
-
-## Beyond the checklist
-
-**Dark mode**, built by Kuan Yi Li. A **Toggle Theme** button in the navigation bar switches the app between the light and dark colour themes. The choice is saved in the browser (`localStorage`), so it is restored on every page and on the next visit.
 
 ## Team Members
 - Kuan Yi Li @kuanli-N01640969
